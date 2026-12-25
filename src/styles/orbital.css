@@ -2231,3 +2231,8 @@ body {
 .orbital-root .exp-wheel-pill.is-active { background: #FEFEFE; color: #063C85; border-color: #FEFEFE; }
 .orbital-root .exp-wheel-bullets li { display: flex; align-items: center; gap: 10px; font-size: 14px; color: rgba(254, 254, 254, 0.9); padding: 10px 14px; border-radius: 12px; background: rgba(254, 254, 254, 0.05); border: 1px solid rgba(254, 254, 254, 0.08); }
 .orbital-root .exp-wheel-bullets li::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #D1262A; flex-shrink: 0; }
+.orbital-root .orb-header-logo { height: 38px; width: auto; max-width: 220px; display: block; object-fit: contain; }
+.orbital-root .orb-footer-logo { height: 40px; width: auto; max-width: 240px; display: block; object-fit: contain; margin-bottom: 10px; }
+@media (max-width: 639px) {
+  .orbital-root .orb-header-logo { height: 30px; max-width: 165px; }
+}

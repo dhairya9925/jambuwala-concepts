@@ -110,3 +110,4 @@ export default function CompareModal({ open, onClose, activeDesign, onSelectDesi
     </div>
   );
 }
+

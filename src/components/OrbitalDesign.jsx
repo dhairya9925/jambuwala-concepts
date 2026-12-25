@@ -37,3 +37,4 @@ export default function OrbitalDesign({ onOpenCatalog, onOpenInquiry, onOpenVide
     </div>
   );
 }
+
