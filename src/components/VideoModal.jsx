@@ -58,3 +58,4 @@ export default function VideoModal({ open, onClose }) {
     </div>
   );
 }
+

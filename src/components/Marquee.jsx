@@ -15,3 +15,4 @@ export default function Marquee() {
     </div>
   );
 }
+

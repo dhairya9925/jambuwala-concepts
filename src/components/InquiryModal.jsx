@@ -107,3 +107,4 @@ export default function InquiryModal({ open, onClose }) {
     </div>
   );
 }
+

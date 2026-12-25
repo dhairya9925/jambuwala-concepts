@@ -2205,3 +2205,29 @@ body {
   background: #063C85;
   border-color: rgba(254, 254, 254, 0.2);
 }
+
+/* High-specificity overrides matching inline styles from pharma_design_v1 */
+.orbital-root .exp-section-head.orb-wheel-head { margin-bottom: 46px; }
+.orbital-root .exp-kicker.orb-wheel-kicker { color: #FEFEFE; }
+.orbital-root .exp-h2.orb-wheel-h2 { color: #FEFEFE; }
+.orbital-root .exp-sub.orb-wheel-sub { color: rgba(254, 254, 254, 0.78); }
+.orbital-root .exp-card-tag.orb-live-badge { color: #FEFEFE; background: #D1262A; padding: 4px 10px; border-radius: 999px; display: inline-block; }
+.orbital-root .exp-card-link.orb-link-red { color: #D1262A; }
+.orbital-root .exp-card-link.orb-link-red:hover { color: #063C85; }
+.orbital-root .exp-value-card.orb-value-red-top { border-top-color: #D1262A; }
+.orbital-root .exp-btn.orb-inline-btn { display: inline-flex; }
+.orbital-root .exp-btn.orb-fit-btn { width: fit-content; }
+.orbital-root .exp-display.orb-brand-name { color: #063C85; }
+.orbital-root .exp-display.orb-wheel-title { font-size: clamp(1.6rem, 2.7vw, 2.2rem); font-weight: 700; color: #FEFEFE; margin: 14px 0 10px; line-height: 1.12; }
+.orbital-root .exp-display.orb-dosage-title { font-size: clamp(1.45rem, 2.4vw, 1.95rem); font-weight: 700; color: #063C85; margin: 8px 0 10px; }
+.orbital-root .exp-display.orb-cta-h2 { font-size: clamp(1.85rem, 3.4vw, 2.75rem); font-weight: 700; line-height: 1.08; color: #FEFEFE; margin: 0 0 12px; }
+.orbital-root .exp-display.orb-footer-brand { font-size: 20px; font-weight: 700; color: #063C85; margin: 0; }
+.orbital-root .exp-tabular.orb-wheel-deg { font-size: 12px; color: rgba(254, 254, 254, 0.68); margin-left: 4px; }
+.orbital-root .exp-header button,
+.orbital-root .exp-mobile-menu button { font-family: 'IBM Plex Sans', system-ui, sans-serif; }
+.orbital-root .exp-wheel-panel .orb-wheel-desc { font-size: 15px; line-height: 1.65; color: rgba(254, 254, 254, 0.8); margin: 0; }
+.orbital-root .exp-wheel-panel .orb-wheel-stage-meta { display: inline-block; padding: 4px 12px; border-radius: 999px; background: rgba(209, 38, 42, 0.2); border: 1px solid rgba(209, 38, 42, 0.45); color: #FEFEFE; font-size: 12px; font-weight: 600; }
+.orbital-root .exp-wheel-btn.is-active { background: #D1262A; border-color: #FEFEFE; box-shadow: 0 0 0 8px rgba(209, 38, 42, 0.22); transform: scale(1.14); }
+.orbital-root .exp-wheel-pill.is-active { background: #FEFEFE; color: #063C85; border-color: #FEFEFE; }
+.orbital-root .exp-wheel-bullets li { display: flex; align-items: center; gap: 10px; font-size: 14px; color: rgba(254, 254, 254, 0.9); padding: 10px 14px; border-radius: 12px; background: rgba(254, 254, 254, 0.05); border: 1px solid rgba(254, 254, 254, 0.08); }
+.orbital-root .exp-wheel-bullets li::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #D1262A; flex-shrink: 0; }

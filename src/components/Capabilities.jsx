@@ -155,3 +155,4 @@ export default function Capabilities({ onOpenInquiry, onOpenCatalog, onOpenVideo
     </section>
   );
 }
+

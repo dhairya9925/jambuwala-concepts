@@ -161,3 +161,4 @@ export default function Hero({ onOpenInquiry, onOpenCatalog, onOpenVideo, videoR
     </section>
   );
 }
+

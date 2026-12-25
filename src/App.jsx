@@ -1,25 +1,30 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import Header from './components/Header.jsx';
-import Hero from './components/Hero.jsx';
-import Marquee from './components/Marquee.jsx';
-import Capabilities from './components/Capabilities.jsx';
-import LifecycleWheel from './components/LifecycleWheel.jsx';
-import DosageExplorer from './components/DosageExplorer.jsx';
-import ValuesCta from './components/ValuesCta.jsx';
-import Footer from './components/Footer.jsx';
+import StudioBar from './components/StudioBar.jsx';
+import CompareModal from './components/CompareModal.jsx';
+import DesignClinical1B from './components/DesignClinical1B.jsx';
+import DesignHorizon4 from './components/DesignHorizon4.jsx';
+import OrbitalDesign from './components/OrbitalDesign.jsx';
 import CatalogModal from './components/CatalogModal.jsx';
 import InquiryModal from './components/InquiryModal.jsx';
 import VideoModal from './components/VideoModal.jsx';
 
 export default function App() {
+  const [activeDesign, setActiveDesign] = useState('orbital');
+  const [barHidden, setBarHidden] = useState(false);
+  const [compareOpen, setCompareOpen] = useState(false);
   const [catalogOpen, setCatalogOpen] = useState(false);
   const [inquiryOpen, setInquiryOpen] = useState(false);
   const [videoOpen, setVideoOpen] = useState(false);
-  const heroVideoRef = useRef(null);
+  const activeVideoRef = useRef(null);
   const wasPlayingRef = useRef(false);
 
+  const handleSelectDesign = useCallback((id) => {
+    setActiveDesign(id);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
   const openVideo = useCallback(() => {
-    const bg = heroVideoRef.current;
+    const bg = activeVideoRef.current;
     if (bg && !bg.paused) {
       wasPlayingRef.current = true;
       bg.pause();
@@ -31,7 +36,7 @@ export default function App() {
 
   const closeVideo = useCallback(() => {
     setVideoOpen(false);
-    const bg = heroVideoRef.current;
+    const bg = activeVideoRef.current;
     if (bg && wasPlayingRef.current) {
       wasPlayingRef.current = false;
       bg.muted = true;
@@ -39,49 +44,60 @@ export default function App() {
     }
   }, []);
 
-  // Close active modal on Escape
   useEffect(() => {
     const onKeyDown = (e) => {
       if (e.key !== 'Escape') return;
       if (videoOpen) closeVideo();
+      else if (compareOpen) setCompareOpen(false);
       else if (catalogOpen) setCatalogOpen(false);
       else if (inquiryOpen) setInquiryOpen(false);
     };
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
-  }, [videoOpen, catalogOpen, inquiryOpen, closeVideo]);
+  }, [videoOpen, compareOpen, catalogOpen, inquiryOpen, closeVideo]);
 
   return (
-    <div className="orbital-root">
-      <Header
-        onOpenCatalog={() => setCatalogOpen(true)}
-        onOpenInquiry={() => setInquiryOpen(true)}
-        onOpenVideo={openVideo}
+    <div className={barHidden ? '' : 'gallery-has-bar'}>
+      <StudioBar
+        activeDesign={activeDesign}
+        onSelectDesign={handleSelectDesign}
+        onOpenCompare={() => setCompareOpen(true)}
+        hidden={barHidden}
+        onToggleHidden={() => setBarHidden((prev) => !prev)}
       />
 
-      <main>
-        <Hero
-          videoRef={heroVideoRef}
-          onOpenInquiry={() => setInquiryOpen(true)}
+      {activeDesign === '1b' && (
+        <DesignClinical1B
           onOpenCatalog={() => setCatalogOpen(true)}
+          onOpenInquiry={() => setInquiryOpen(true)}
           onOpenVideo={openVideo}
         />
-        <Marquee />
-        <Capabilities
-          onOpenInquiry={() => setInquiryOpen(true)}
+      )}
+
+      {activeDesign === '4' && (
+        <DesignHorizon4
+          videoRef={activeVideoRef}
           onOpenCatalog={() => setCatalogOpen(true)}
+          onOpenInquiry={() => setInquiryOpen(true)}
           onOpenVideo={openVideo}
         />
-        <LifecycleWheel />
-        <DosageExplorer
+      )}
+
+      {activeDesign === 'orbital' && (
+        <OrbitalDesign
+          videoRef={activeVideoRef}
           onOpenCatalog={() => setCatalogOpen(true)}
           onOpenInquiry={() => setInquiryOpen(true)}
+          onOpenVideo={openVideo}
         />
-        <ValuesCta onOpenInquiry={() => setInquiryOpen(true)} />
-      </main>
+      )}
 
-      <Footer />
-
+      <CompareModal
+        open={compareOpen}
+        onClose={() => setCompareOpen(false)}
+        activeDesign={activeDesign}
+        onSelectDesign={handleSelectDesign}
+      />
       <CatalogModal
         open={catalogOpen}
         onClose={() => setCatalogOpen(false)}

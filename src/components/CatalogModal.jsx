@@ -100,3 +100,4 @@ export default function CatalogModal({ open, onClose, onOpenInquiry }) {
     </div>
   );
 }
+

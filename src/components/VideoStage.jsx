@@ -184,3 +184,4 @@ export default function VideoStage({ videoRef, onOpenVideo }) {
     </div>
   );
 }
+

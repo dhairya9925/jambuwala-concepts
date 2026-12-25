@@ -99,3 +99,4 @@ export default function Header({ onOpenCatalog, onOpenInquiry, onOpenVideo }) {
     </header>
   );
 }
+

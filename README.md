@@ -1,23 +1,12 @@
-# Jambuwala Pharmaceuticals — Orbital Studio (React + Vite)
+# Jambuwala Pharmaceuticals — Design Gallery (React + Vite)
 
-Standalone React implementation of the **Orbital** homepage design for Jambuwala Pharmaceuticals, using the strict 3-color brand palette:
+Standalone React gallery featuring 3 curated homepage designs:
 
-- `#FEFEFE` — White
-- `#D1262A` — Red
-- `#063C85` — Blue
+1. **01B · Clinical** — Clinical Precision (`Space Grotesk` + `IBM Plex Sans`, tabbed facility showcase)
+2. **04 · Horizon Split** — Split-screen hero with diagonal video blade & interactive 4-stage CDMO stepper
+3. **Orbital** — Experimental Orbital Studio strictly using `#FEFEFE`, `#D1262A`, and `#063C85` (50%-wider layout, 3-ring rotating orbital hero dial, subtle `±3° / ±4°` 3D parallax video card w/ speed toggle, tilted marquee, 3D-tilt spotlight bento grid, 5-stage rotating CDMO lifecycle wheel, animated dosage bars, and rotating audit seal)
 
-## Features
-
-- Sticky frosted header with live scroll-progress hairline and responsive mobile menu
-- Asymmetric hero with interactive 3-ring rotating orbital dial (hover pauses, click switches metric) and KPI count-up
-- Floating widescreen video showcase with subtle spring-interpolated 3D cursor-tracking parallax tilt (`±3° / ±4°`), glare sheen, speed toggle (`1× / 1.5× / 0.75×`), and pause/play control
-- Seamless tilted certification marquee ribbon (pauses on hover)
-- 3D-tilt cursor-spotlight bento capabilities grid
-- Interactive 5-stage circular CDMO lifecycle wheel with prev/next stepping and auto-rotate
-- Dosage delivery explorer with animated performance bars and live format image swap
-- Vision, Mission & Values strip plus rotating audit seal CTA
-- Searchable 12-category Product Catalog modal, CDMO Inquiry modal, and Video Theater modal (pauses/resumes background video, closes on `Escape` or backdrop click)
-- Locally bundled `@fontsource/space-grotesk` and `@fontsource/ibm-plex-sans` fonts plus optimized H.264 `+faststart` MP4 videos (works completely offline)
+Includes a sticky top **Gallery Switcher**, **Compare** modal, searchable 12-category **Product Catalog**, **CDMO Inquiry**, and **Video Theater** modals, plus locally bundled fonts and optimized H.264 `+faststart` MP4 videos (works completely offline).
 
 ## Local Development
 
