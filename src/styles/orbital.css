@@ -2233,3 +2233,1138 @@ body {
 @media (max-width: 639px) {
   .orbital-root .orb-header-logo { height: 30px; max-width: 165px; }
 }
+
+/* ===================================================================== */
+/* REDESIGNED CAPABILITIES — INTERACTIVE MORPHING STAGE & LIVE BLUEPRINT */
+/* Strict Jambuwala palette: #FEFEFE · #063C85 · #D1262A                 */
+/* ===================================================================== */
+.orbital-root .cap-section {
+  position: relative;
+  padding: 88px 0;
+  background:
+    radial-gradient(ellipse 68% 48% at 15% 10%, rgba(6, 60, 133, 0.045), transparent 65%),
+    radial-gradient(ellipse 52% 42% at 88% 85%, rgba(209, 38, 42, 0.04), transparent 65%),
+    #FEFEFE;
+}
+
+.orbital-root .cap-header-row {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  justify-content: space-between;
+  margin-bottom: 34px;
+}
+
+.orbital-root .cap-head-compact {
+  margin-bottom: 0;
+  max-width: 660px;
+}
+
+.orbital-root .cap-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  align-self: flex-start;
+}
+
+.orbital-root .cap-mode-switch {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(6, 60, 133, 0.06);
+  border: 1px solid var(--exp-line);
+}
+
+.orbital-root .cap-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: rgba(6, 60, 133, 0.78);
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.orbital-root .cap-mode-btn:hover {
+  color: #063C85;
+}
+
+.orbital-root .cap-mode-btn.is-active {
+  background: #063C85;
+  color: #FEFEFE;
+  box-shadow: 0 8px 20px -10px rgba(6, 60, 133, 0.55);
+}
+
+.orbital-root .cap-auto-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--exp-line-strong);
+  background: #FEFEFE;
+  color: #063C85;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.22s ease, background-color 0.22s ease, color 0.22s ease;
+}
+
+.orbital-root .cap-auto-btn:hover {
+  border-color: #D1262A;
+  color: #D1262A;
+}
+
+.orbital-root .cap-auto-btn.is-active {
+  background: rgba(209, 38, 42, 0.1);
+  border-color: #D1262A;
+  color: #D1262A;
+}
+
+.orbital-root .cap-auto-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.orbital-root .cap-auto-btn.is-active .cap-auto-dot {
+  animation: expLiveBeat 1.8s infinite;
+}
+
+/* Workspace grid */
+.orbital-root .cap-workspace {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+/* Deck — Stage vs Mosaic Reshape */
+.orbital-root .cap-deck {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.orbital-root .cap-deck.is-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+/* Discipline Panel */
+.orbital-root .cap-panel {
+  position: relative;
+  border-radius: 26px;
+  overflow: hidden;
+  background: #063C85;
+  border: 1px solid rgba(6, 60, 133, 0.16);
+  min-height: 74px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  --mx: 50%;
+  --my: 50%;
+  box-shadow: 0 18px 42px -24px rgba(6, 60, 133, 0.34);
+  transition:
+    flex-grow 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+    min-height 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.orbital-root .cap-section.is-inview .cap-panel {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.orbital-root .cap-section.is-inview .cap-panel:nth-child(2) { transition-delay: 0.05s; }
+.orbital-root .cap-section.is-inview .cap-panel:nth-child(3) { transition-delay: 0.1s; }
+.orbital-root .cap-section.is-inview .cap-panel:nth-child(4) { transition-delay: 0.15s; }
+
+.orbital-root .cap-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: radial-gradient(420px circle at var(--mx) var(--my), rgba(254, 254, 254, 0.16), transparent 62%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.orbital-root .cap-panel:hover::before {
+  opacity: 1;
+}
+
+.orbital-root .cap-panel:not(.is-active) {
+  cursor: pointer;
+}
+
+.orbital-root .cap-panel:hover {
+  border-color: rgba(209, 38, 42, 0.55);
+}
+
+.orbital-root .cap-panel.is-active {
+  border-color: rgba(209, 38, 42, 0.45);
+  box-shadow: 0 28px 64px -24px rgba(6, 60, 133, 0.48);
+}
+
+.orbital-root .cap-panel-media {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.orbital-root .cap-panel-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.06);
+  filter: saturate(0.45) contrast(1.02);
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease;
+}
+
+.orbital-root .cap-panel.is-active .cap-panel-media img,
+.orbital-root .cap-deck.is-grid .cap-panel .cap-panel-media img {
+  transform: scale(1.0);
+  filter: saturate(1.04) contrast(1.03);
+}
+
+.orbital-root .cap-deck.is-grid .cap-panel:hover .cap-panel-media img {
+  transform: scale(1.05);
+}
+
+.orbital-root .cap-panel-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 60, 133, 0.55) 0%,
+    rgba(6, 60, 133, 0.34) 36%,
+    rgba(6, 60, 133, 0.92) 86%,
+    rgba(6, 60, 133, 0.97) 100%
+  );
+  transition: opacity 0.4s ease, background 0.4s ease;
+}
+
+.orbital-root .cap-panel:not(.is-active) .cap-panel-scrim {
+  background: linear-gradient(180deg, rgba(6, 60, 133, 0.78) 0%, rgba(6, 60, 133, 0.88) 100%);
+}
+
+.orbital-root .cap-deck.is-grid .cap-panel:not(.is-active) .cap-panel-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(6, 60, 133, 0.42) 0%,
+    rgba(6, 60, 133, 0.46) 40%,
+    rgba(6, 60, 133, 0.94) 100%
+  );
+}
+
+/* Spine trigger (collapsed accordion tab) */
+.orbital-root .cap-spine-trigger {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+  min-height: 74px;
+  padding: 18px 22px;
+  border: none;
+  background: transparent;
+  color: #FEFEFE;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.orbital-root .cap-spine-num {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid rgba(254, 254, 254, 0.32);
+  background: rgba(254, 254, 254, 0.08);
+  display: grid;
+  place-items: center;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: #FEFEFE;
+  flex-shrink: 0;
+  transition: background-color 0.22s ease, border-color 0.22s ease;
+}
+
+.orbital-root .cap-panel:hover .cap-spine-num {
+  background: #D1262A;
+  border-color: #D1262A;
+}
+
+.orbital-root .cap-spine-label {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #FEFEFE;
+  flex: 1;
+}
+
+.orbital-root .cap-spine-plus {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  color: rgba(254, 254, 254, 0.8);
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.orbital-root .cap-panel:hover .cap-spine-plus {
+  color: #FEFEFE;
+  transform: rotate(90deg);
+}
+
+.orbital-root .cap-panel.is-active .cap-spine-trigger,
+.orbital-root .cap-deck.is-grid .cap-spine-trigger {
+  display: none;
+}
+
+/* Expanded / Grid Top Corner Badges */
+.orbital-root .cap-panel-top {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 22px 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.orbital-root .cap-deck.is-stage .cap-panel:not(.is-active) .cap-panel-top,
+.orbital-root .cap-deck.is-stage .cap-panel:not(.is-active) .cap-panel-content {
+  display: none;
+}
+
+.orbital-root .cap-panel.is-active .cap-panel-top,
+.orbital-root .cap-deck.is-grid .cap-panel-top {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.orbital-root .cap-zone-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(6, 60, 133, 0.78);
+  border: 1px solid rgba(254, 254, 254, 0.24);
+  backdrop-filter: blur(10px);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #FEFEFE;
+}
+
+.orbital-root .cap-zone-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #D1262A;
+}
+
+.orbital-root .cap-panel-metric {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding: 7px 12px;
+  border-radius: 14px;
+  background: rgba(254, 254, 254, 0.94);
+  color: #063C85;
+  box-shadow: 0 10px 24px -14px rgba(6, 60, 133, 0.45);
+  line-height: 1.1;
+}
+
+.orbital-root .cap-panel-metric strong {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #063C85;
+}
+
+.orbital-root .cap-panel-metric span {
+  font-size: 10px;
+  font-weight: 600;
+  color: rgba(6, 60, 133, 0.72);
+  margin-top: 2px;
+}
+
+/* Expanded Content */
+.orbital-root .cap-panel-content {
+  position: relative;
+  z-index: 4;
+  padding: 20px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: #FEFEFE;
+  margin-top: auto;
+  animation: capContentFade 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes capContentFade {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.orbital-root .cap-panel-tag {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #FEFEFE;
+  background: #D1262A;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.orbital-root .cap-panel-copy h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(1.35rem, 2.2vw, 1.95rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: #FEFEFE;
+  margin: 0 0 8px;
+}
+
+.orbital-root .cap-deck.is-grid .cap-panel-copy h3 {
+  font-size: 21px;
+}
+
+.orbital-root .cap-panel-copy p {
+  font-size: 14px;
+  line-height: 1.58;
+  color: rgba(254, 254, 254, 0.88);
+  margin: 0;
+  max-width: 56ch;
+}
+
+/* Interactive micro-pipeline inside active stage panel */
+.orbital-root .cap-micro-flow {
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: rgba(254, 254, 254, 0.1);
+  border: 1px solid rgba(254, 254, 254, 0.18);
+  backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.orbital-root .cap-step-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.orbital-root .cap-step-tab {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(254, 254, 254, 0.24);
+  background: rgba(6, 60, 133, 0.45);
+  color: rgba(254, 254, 254, 0.84);
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.orbital-root .cap-step-tab:hover {
+  border-color: #FEFEFE;
+  color: #FEFEFE;
+}
+
+.orbital-root .cap-step-tab.is-active {
+  background: #FEFEFE;
+  border-color: #FEFEFE;
+  color: #063C85;
+}
+
+.orbital-root .cap-step-detail {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: rgba(254, 254, 254, 0.9);
+  margin: 0;
+}
+
+/* Spec chips */
+.orbital-root .cap-spec-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.orbital-root .cap-spec-chip {
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: rgba(254, 254, 254, 0.14);
+  border: 1px solid rgba(254, 254, 254, 0.2);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #FEFEFE;
+}
+
+.orbital-root .cap-panel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 2px;
+}
+
+.orbital-root .cap-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid #FEFEFE;
+  background: #FEFEFE;
+  color: #063C85;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+}
+
+.orbital-root .cap-cta-btn:hover {
+  background: #D1262A;
+  border-color: #D1262A;
+  color: #FEFEFE;
+  transform: translateY(-2px);
+}
+
+.orbital-root .cap-cta-btn.is-red {
+  background: #D1262A;
+  border-color: #D1262A;
+  color: #FEFEFE;
+}
+
+.orbital-root .cap-cta-btn.is-red:hover {
+  background: #FEFEFE;
+  border-color: #FEFEFE;
+  color: #063C85;
+}
+
+.orbital-root .cap-inline-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.orbital-root .cap-arrow-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(254, 254, 254, 0.3);
+  background: rgba(6, 60, 133, 0.65);
+  color: #FEFEFE;
+  font-size: 15px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  backdrop-filter: blur(8px);
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.orbital-root .cap-arrow-btn:hover {
+  background: #D1262A;
+  border-color: #D1262A;
+  transform: scale(1.06);
+}
+
+/* Bottom accent edge */
+.orbital-root .cap-panel-rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  z-index: 5;
+  background: rgba(254, 254, 254, 0.14);
+}
+
+.orbital-root .cap-panel-rail-fill {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: #D1262A;
+  transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.orbital-root .cap-panel.is-active .cap-panel-rail-fill {
+  width: 100%;
+}
+
+/* RIGHT: Live Footprint Telemetry & Interactive Blueprint Card */
+.orbital-root .cap-blueprint-card {
+  position: relative;
+  border-radius: 26px;
+  background: #063C85;
+  color: #FEFEFE;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  border: 1px solid rgba(6, 60, 133, 0.22);
+  box-shadow: 0 26px 56px -22px rgba(6, 60, 133, 0.45);
+  overflow: hidden;
+  --mx: 50%;
+  --my: 50%;
+}
+
+.orbital-root .cap-blueprint-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(360px circle at var(--mx) var(--my), rgba(254, 254, 254, 0.11), transparent 62%);
+  pointer-events: none;
+}
+
+.orbital-root .cap-bp-top,
+.orbital-root .cap-bp-map-wrap,
+.orbital-root .cap-stat-grid,
+.orbital-root .cap-tour-btn {
+  position: relative;
+  z-index: 2;
+}
+
+.orbital-root .cap-bp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.orbital-root .cap-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: #D1262A;
+  color: #FEFEFE;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.orbital-root .cap-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #FEFEFE;
+  animation: expLiveBeat 2s infinite;
+}
+
+.orbital-root .cap-bp-code {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: rgba(254, 254, 254, 0.68);
+}
+
+.orbital-root .cap-bp-top h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.16;
+  letter-spacing: -0.025em;
+  color: #FEFEFE;
+  margin: 0 0 8px;
+}
+
+.orbital-root .cap-bp-top p {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: rgba(254, 254, 254, 0.8);
+  margin: 0;
+}
+
+/* Interactive Floor Plan SVG */
+.orbital-root .cap-bp-map-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.orbital-root .cap-bp-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.orbital-root .cap-bp-zone {
+  cursor: pointer;
+  outline: none;
+  transition: transform 0.25s ease;
+}
+
+.orbital-root .cap-bp-zone rect {
+  transition: fill 0.28s ease, stroke 0.28s ease, stroke-width 0.28s ease;
+}
+
+.orbital-root .cap-bp-zone:not(.is-active):hover rect {
+  fill: rgba(254, 254, 254, 0.18);
+  stroke: #FEFEFE;
+}
+
+.orbital-root .cap-bp-zone:focus-visible rect {
+  stroke: #FEFEFE;
+  stroke-width: 2.5;
+}
+
+.orbital-root .cap-flow-dash {
+  animation: capDashFlow 1.8s linear infinite;
+}
+
+@keyframes capDashFlow {
+  from {
+    stroke-dashoffset: 20;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.orbital-root .cap-bp-beacon {
+  animation: capBeaconPulse 1.8s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes capBeaconPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.65);
+    opacity: 0.45;
+  }
+}
+
+.orbital-root .cap-bp-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: rgba(254, 254, 254, 0.78);
+  padding: 0 2px;
+}
+
+.orbital-root .cap-bp-caption strong {
+  color: #FEFEFE;
+}
+
+/* 2x2 Stat Grid */
+.orbital-root .cap-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.orbital-root .cap-stat-tile {
+  padding: 13px 14px;
+  border-radius: 14px;
+  background: rgba(254, 254, 254, 0.08);
+  border: 1px solid rgba(254, 254, 254, 0.14);
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.orbital-root .cap-stat-tile:hover {
+  background: rgba(254, 254, 254, 0.13);
+  border-color: rgba(254, 254, 254, 0.3);
+  transform: translateY(-2px);
+}
+
+.orbital-root .cap-stat-tile strong {
+  display: block;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.05;
+  color: #FEFEFE;
+}
+
+.orbital-root .cap-stat-tile span {
+  display: block;
+  font-size: 11px;
+  color: rgba(254, 254, 254, 0.74);
+  margin-top: 4px;
+}
+
+/* Facility Tour CTA Button with Animated Equalizer */
+.orbital-root .cap-tour-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(254, 254, 254, 0.2);
+  background: #D1262A;
+  color: #FEFEFE;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+  box-shadow: 0 14px 28px -14px rgba(209, 38, 42, 0.75);
+}
+
+.orbital-root .cap-tour-btn:hover {
+  background: #FEFEFE;
+  color: #063C85;
+  transform: translateY(-2px);
+}
+
+.orbital-root .cap-tour-play {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(254, 254, 254, 0.22);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: background-color 0.22s ease, color 0.22s ease;
+}
+
+.orbital-root .cap-tour-btn:hover .cap-tour-play {
+  background: #D1262A;
+  color: #FEFEFE;
+}
+
+.orbital-root .cap-tour-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  line-height: 1.25;
+}
+
+.orbital-root .cap-tour-text strong {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.orbital-root .cap-tour-text span {
+  font-size: 11px;
+  opacity: 0.84;
+}
+
+.orbital-root .cap-tour-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 14px;
+  padding-right: 4px;
+}
+
+.orbital-root .cap-tour-eq i {
+  display: block;
+  width: 3px;
+  border-radius: 999px;
+  background: currentColor;
+  height: 6px;
+  animation: capEqBar 1.1s ease-in-out infinite;
+}
+
+.orbital-root .cap-tour-eq i:nth-child(2) {
+  animation-delay: 0.2s;
+  height: 12px;
+}
+
+.orbital-root .cap-tour-eq i:nth-child(3) {
+  animation-delay: 0.4s;
+  height: 8px;
+}
+
+@keyframes capEqBar {
+  0%, 100% {
+    transform: scaleY(0.5);
+  }
+  50% {
+    transform: scaleY(1.1);
+  }
+}
+
+/* Bottom Material & Quality Flow Rail */
+.orbital-root .cap-flow-rail {
+  margin-top: 18px;
+  padding: 10px;
+  border-radius: 20px;
+  background: rgba(6, 60, 133, 0.04);
+  border: 1px solid var(--exp-line);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.orbital-root .cap-flow-rail-label {
+  padding: 4px 10px 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(6, 60, 133, 0.72);
+  text-transform: uppercase;
+}
+
+.orbital-root .cap-flow-rail-items {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.orbital-root .cap-rail-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 14px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  background: #FEFEFE;
+  color: #063C85;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.22s ease, box-shadow 0.25s ease;
+}
+
+.orbital-root .cap-rail-item:hover {
+  border-color: rgba(209, 38, 42, 0.35);
+  transform: translateY(-2px);
+}
+
+.orbital-root .cap-rail-item.is-active {
+  background: #063C85;
+  border-color: #063C85;
+  color: #FEFEFE;
+  box-shadow: 0 12px 26px -14px rgba(6, 60, 133, 0.55);
+}
+
+.orbital-root .cap-rail-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: rgba(6, 60, 133, 0.08);
+  color: #063C85;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.orbital-root .cap-rail-item.is-active .cap-rail-num {
+  background: #D1262A;
+  color: #FEFEFE;
+}
+
+.orbital-root .cap-rail-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.orbital-root .cap-rail-copy strong {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.orbital-root .cap-rail-copy span {
+  font-size: 11.5px;
+  opacity: 0.72;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Responsive layouts for Capabilities */
+@media (min-width: 768px) {
+  .orbital-root .cap-deck.is-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .orbital-root .cap-deck.is-grid .cap-panel {
+    min-height: 290px;
+  }
+
+  .orbital-root .cap-flow-rail-items {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .orbital-root .cap-header-row {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+
+  .orbital-root .cap-controls {
+    align-self: flex-end;
+    padding-bottom: 4px;
+  }
+
+  .orbital-root .cap-workspace {
+    grid-template-columns: minmax(0, 1.85fr) minmax(320px, 0.92fr);
+    gap: 20px;
+  }
+
+  .orbital-root .cap-deck.is-stage {
+    flex-direction: row;
+    height: 610px;
+    gap: 12px;
+  }
+
+  .orbital-root .cap-deck.is-stage .cap-panel {
+    flex: 0.9 1 0%;
+    min-width: 68px;
+    min-height: 0;
+  }
+
+  .orbital-root .cap-deck.is-stage .cap-panel.is-active {
+    flex: 5.4 1 0%;
+  }
+
+  /* Vertical spine labels in desktop Stage mode */
+  .orbital-root .cap-deck.is-stage .cap-spine-trigger {
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 10px;
+  }
+
+  .orbital-root .cap-deck.is-stage .cap-spine-label {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    flex: 0 0 auto;
+    letter-spacing: 0.04em;
+    font-size: 14px;
+  }
+
+  .orbital-root .cap-deck.is-grid {
+    height: 610px;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+  }
+
+  .orbital-root .cap-deck.is-grid .cap-panel {
+    min-height: 0;
+  }
+
+  .orbital-root .cap-deck.is-grid .cap-panel-tag {
+    margin-bottom: 6px;
+    font-size: 10.5px;
+    padding: 3px 9px;
+  }
+
+  .orbital-root .cap-deck.is-grid .cap-panel-copy h3 {
+    font-size: 19px;
+    margin: 0 0 5px;
+  }
+
+  .orbital-root .cap-deck.is-grid .cap-panel-copy p {
+    font-size: 12.5px;
+    line-height: 1.45;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .orbital-root .cap-deck.is-grid .cap-panel-content {
+    padding: 12px 18px 16px;
+    gap: 9px;
+  }
+
+  .orbital-root .cap-deck.is-grid .cap-panel-top {
+    padding: 14px 16px 0;
+  }
+
+  .orbital-root .cap-deck.is-grid .cap-spec-chip {
+    font-size: 10.5px;
+    padding: 3px 8px;
+  }
+
+  .orbital-root .cap-deck.is-grid .cap-cta-btn {
+    padding: 8px 14px;
+    font-size: 12px;
+  }
+
+  .orbital-root .cap-flow-rail {
+    flex-direction: row;
+    align-items: center;
+    padding: 10px 12px 10px 18px;
+    gap: 16px;
+  }
+
+  .orbital-root .cap-flow-rail-label {
+    padding: 0;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .orbital-root .cap-flow-rail-items {
+    flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbital-root .cap-panel,
+  .orbital-root .cap-panel-content,
+  .orbital-root .cap-panel-media img,
+  .orbital-root .cap-flow-dash,
+  .orbital-root .cap-bp-beacon,
+  .orbital-root .cap-tour-eq i,
+  .orbital-root .cap-auto-dot,
+  .orbital-root .cap-live-dot {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .orbital-root .cap-panel {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
