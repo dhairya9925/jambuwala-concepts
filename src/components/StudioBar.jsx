@@ -29,9 +29,15 @@ export default function StudioBar({
     <div id="studio-bar" className="gallery-studio-bar bg-brandBlueDark text-brandWhite border-b border-white/15 shadow-lg">
       <div className="max-w-[1440px] mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
         <div className="flex items-center gap-2.5 shrink-0">
-          <span className="w-2.5 h-2.5 rounded-full bg-brandRed animate-pulse" />
-          <span className="font-jakarta font-extrabold text-xs tracking-wider uppercase text-brandWhite">
-            Jambuwala · Design Gallery
+          <span className="bg-brandWhite px-2.5 py-1 rounded-lg inline-flex items-center">
+            <img
+              src="./assets/images/jambuwala-logo.png"
+              alt="Jambuwala Pharmaceuticals Ltd."
+              className="h-5 w-auto block"
+            />
+          </span>
+          <span className="font-jakarta font-extrabold text-xs tracking-wider uppercase text-brandWhite hidden sm:inline">
+            Design Gallery
           </span>
         </div>
 
