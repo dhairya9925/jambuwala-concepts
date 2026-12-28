@@ -2763,3 +2763,12 @@ html,
 .orbital-root .exp-header button, .orbital-root .exp-mobile-menu button { font-family: 'IBM Plex Sans', system-ui, sans-serif; }
 /* Make header sticky right beneath the sticky studio bar when visible */
 .gallery-has-bar header.sticky, .gallery-has-bar .exp-header { top: 0px; }
+/* Design 04 CDMO Stepper: full-card light #063C85 hover fill (no border highlight), #063C85 selected */
+#option-6 button[id^="opt6-step-btn-"]:not(.bg-brandBlue):hover {
+  border-color: rgb(6 60 133 / 0.15);
+  background-color: rgb(6 60 133 / 0.20);
+}
+#option-6 button[id^="opt6-step-btn-"].bg-brandBlue {
+  border-color: #063C85;
+  background-color: #063C85;
+}
