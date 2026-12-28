@@ -88,19 +88,21 @@ html,
 
     /* Subtle Floating Card Animation */
     @keyframes floatSlow {
-
       0%,
       100% {
-        transform: translateY(0px);
+        transform: translate3d(0, 0, 0);
       }
 
       50% {
-        transform: translateY(-8px);
+        transform: translate3d(0, -10px, 0);
       }
     }
 
     .animate-float {
-      animation: floatSlow 5.5s ease-in-out infinite;
+      animation: floatSlow 6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+      will-change: transform;
+      backface-visibility: hidden;
+      transform: translate3d(0, 0, 0);
     }
 
     /* Option 03 Bento Hover Depth */

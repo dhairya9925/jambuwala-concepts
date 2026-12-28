@@ -25,11 +25,14 @@ export default function Header({ onOpenCatalog, onOpenInquiry, onOpenVideo }) {
     <header className="exp-header">
       <div className="exp-container exp-header-inner">
         <a href="#exp-top" className="exp-brand">
-          <img
-            src="./assets/images/jambuwala-logo.png"
-            alt="Jambuwala Pharmaceuticals Ltd."
-            className="orb-header-logo"
-          />
+          <div className="exp-mark">
+            JP
+            <span className="exp-mark-dot" />
+          </div>
+          <div>
+            <span className="exp-display orb-brand-name">JAMBUWALA</span>
+            <span className="orb-brand-sub">CDMO &amp; Life Sciences</span>
+          </div>
         </a>
 
         <nav className="exp-nav" aria-label="Primary navigation">

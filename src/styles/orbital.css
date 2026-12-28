@@ -197,6 +197,8 @@ body {
     }
 
     .orbital-root .exp-btn {
+      position: relative;
+      overflow: hidden;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -211,8 +213,25 @@ body {
       transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, color 0.22s ease;
     }
 
+    .orbital-root .exp-btn::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -130%;
+      width: 55%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(254, 254, 254, 0.28), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
     .orbital-root .exp-btn:hover {
       transform: translateY(-2px);
+    }
+
+    .orbital-root .exp-btn:hover::after {
+      left: 145%;
     }
 
     .orbital-root .exp-btn:focus-visible,
@@ -223,35 +242,43 @@ body {
     }
 
     .orbital-root .exp-btn-primary {
-      background: var(--exp-red);
+      background-color: var(--exp-red);
       color: #FEFEFE;
       box-shadow: 0 14px 30px -12px rgba(209, 38, 42, 0.55);
     }
 
     .orbital-root .exp-btn-primary:hover {
-      background: var(--exp-blue);
-      box-shadow: 0 18px 36px -12px rgba(209, 38, 42, 0.65);
+      background-color: var(--exp-red);
+      background-image: linear-gradient(rgba(254, 254, 254, 0.14), rgba(254, 254, 254, 0.14));
+      box-shadow: 0 18px 36px -10px rgba(209, 38, 42, 0.68), inset 0 0 0 1px rgba(254, 254, 254, 0.32);
+    }
+
+    .orbital-root .exp-card-dark .exp-btn-primary:hover {
+      box-shadow: 0 18px 36px -10px rgba(209, 38, 42, 0.65), 0 0 0 2px rgba(254, 254, 254, 0.55);
     }
 
     .orbital-root .exp-btn-navy {
-      background: var(--exp-navy);
+      background-color: var(--exp-navy);
       color: #FEFEFE;
       box-shadow: 0 14px 30px -14px rgba(6, 60, 133, 0.45);
     }
 
     .orbital-root .exp-btn-navy:hover {
-      background: var(--exp-red);
+      background-color: var(--exp-navy);
+      background-image: linear-gradient(rgba(254, 254, 254, 0.14), rgba(254, 254, 254, 0.14));
+      box-shadow: 0 18px 36px -12px rgba(6, 60, 133, 0.6), inset 0 0 0 1px rgba(254, 254, 254, 0.28);
     }
 
     .orbital-root .exp-btn-ghost {
-      background: #FEFEFE;
+      background-color: #FEFEFE;
       color: var(--exp-blue);
       border-color: var(--exp-line-strong);
     }
 
     .orbital-root .exp-btn-ghost:hover {
-      border-color: var(--exp-red);
-      color: var(--exp-red);
+      background-color: rgba(6, 60, 133, 0.06);
+      border-color: var(--exp-blue);
+      color: var(--exp-blue);
     }
 
     .orbital-root .exp-btn-sm {
@@ -337,11 +364,11 @@ body {
 
       0%,
       100% {
-        transform: translateY(0px);
+        transform: translate3d(0, 0, 0);
       }
 
       50% {
-        transform: translateY(-10px);
+        transform: translate3d(0, -10px, 0);
       }
     }
 
@@ -809,8 +836,8 @@ body {
     }
 
     .orbital-root .exp-vid-ctrl:hover {
-      background: var(--exp-red);
-      border-color: var(--exp-red);
+      background: rgba(6, 60, 133, 0.96);
+      border-color: #FEFEFE;
     }
 
     .orbital-root .exp-vid-ctrl-light {
@@ -820,9 +847,11 @@ body {
     }
 
     .orbital-root .exp-vid-ctrl-light:hover {
-      background: var(--exp-red);
-      color: #FEFEFE;
-      border-color: var(--exp-red);
+      background: #FEFEFE;
+      background-image: linear-gradient(rgba(6, 60, 133, 0.08), rgba(6, 60, 133, 0.08));
+      color: var(--exp-navy);
+      border-color: #FEFEFE;
+      box-shadow: 0 10px 22px -10px rgba(6, 60, 133, 0.45);
     }
 
     .orbital-root .exp-video-hud-bottom {
@@ -866,7 +895,9 @@ body {
       background: #FEFEFE;
       border: 1px solid var(--exp-line);
       box-shadow: 0 22px 44px -18px rgba(6, 60, 133, 0.32);
-      animation: expFloatY 5.5s ease-in-out infinite;
+      animation: expFloatY 6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+      will-change: transform;
+      backface-visibility: hidden;
     }
 
     .orbital-root .exp-floating-chip-ring {
@@ -1348,8 +1379,9 @@ body {
     }
 
     .orbital-root .exp-circle-nav:hover {
-      background: var(--exp-red);
-      border-color: var(--exp-red);
+      background: #FEFEFE;
+      color: var(--exp-navy);
+      border-color: #FEFEFE;
     }
 
     /* ---------------- DOSAGE EXPLORER WITH ANIMATED METER BARS ---------------- */
