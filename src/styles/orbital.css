@@ -369,10 +369,7 @@ body {
     .orbital-root .exp-hero {
       position: relative;
       padding: 56px 0 92px;
-      background:
-        radial-gradient(circle at 82% 24%, rgba(6, 60, 133, 0.09), transparent 44%),
-        radial-gradient(circle at 12% 16%, rgba(209, 38, 42, 0.07), transparent 36%),
-        linear-gradient(180deg, #FEFEFE 0%, #FEFEFE 68%, #FEFEFE 100%);
+      background: #FEFEFE;
       overflow: hidden;
     }
 
